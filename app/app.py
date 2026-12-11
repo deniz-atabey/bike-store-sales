@@ -115,9 +115,9 @@ c1, c2, c3, c4, c5, c6 = st.columns(6)
 c1.metric("Revenue", viz.money_compact(k["total_revenue"]))
 c2.metric("Profit", viz.money_compact(k["total_profit"]))
 c3.metric("Gross margin", viz.pct(k["gross_margin_pct"]))
-c4.metric("Orders", viz.num_compact(k["n_orders"]))
-c5.metric("Avg order value", viz.money(k["avg_order_value"], 0))
-c6.metric("Avg discount", viz.pct(k["avg_discount_pct"]))
+c4.metric("Transaction lines", viz.num_compact(k["n_orders"]))
+c5.metric("Avg revenue / line", viz.money(k["avg_order_value"], 0))
+c6.metric("Avg discount (per line)", viz.pct(k["avg_discount_pct"]))
 
 st.markdown("")
 
@@ -168,7 +168,7 @@ with tab_prof:
     fig = px.scatter(sub, x="Avg_Order_Value", y="Margin_%", size="Revenue",
                      color="Product_Category", color_discrete_map=CAT_MAP,
                      hover_name="Sub_Category", log_x=True, size_max=60,
-                     labels={"Avg_Order_Value": "Average order value (USD, log)",
+                     labels={"Avg_Order_Value": "Avg revenue per line (USD, log)",
                              "Margin_%": "Gross margin %"})
     fig.update_layout(template=PLOTLY_TEMPLATE, height=480, legend_title="Category")
     st.plotly_chart(fig, width="stretch")

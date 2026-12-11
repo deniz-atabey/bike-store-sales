@@ -4,7 +4,8 @@
 
 **▶️ Live dashboard:** https://bike-store-sales-2iknvtygxykutdufslmnsr.streamlit.app/
 
-End-to-end analytics on **113,036 sales transactions** for a multinational bike
+End-to-end analytics on **113,036 sales records** (112,036 after dropping 1,000 exact
+duplicate rows) for a multinational bike
 retailer (Bikes · Accessories · Clothing across 6 countries). The project pairs a
 fully-reproducible **Jupyter notebook** with an interactive **Streamlit dashboard**,
 both driven by a single data pipeline so every number is identical across deliverables.
@@ -23,10 +24,10 @@ both driven by a single data pipeline so every number is identical across delive
 | Revenue | **$84.83M** |
 | Profit | **$32.05M** |
 | Gross margin | **37.8%** |
-| Orders | **112,036** |
+| Transaction lines | **112,036** |
 | Units sold | **1,333,705** |
-| Avg order value | **$757** |
-| Avg discount vs list | **9.6%** |
+| Avg revenue per line | **$757** |
+| Discount vs list (revenue-weighted) | **10.4%** |
 | Markets · products | **6 countries · 130 products** |
 
 ---
@@ -84,16 +85,18 @@ availability on the proven core before chasing the long tail.
 
 ![Geography](reports/figures/06_geography_country.png)
 
-The **United States + Australia** account for ~58% of revenue, but they're the
-**lower-margin** markets (Australia 31.8%). **Canada (46.8%)** and the **UK (41.5%)**
-are smaller but richer. Defend volume in the big markets while deliberately growing
-the high-margin ones.
+The **United States + Australia** account for ~58% of revenue, but their margins split
+sharply: the **US earns 39.6%**, above the 37.8% average, while **Australia earns only
+31.8%** (France, 34.1%, is also below average). **Canada (46.8%)** and the **UK (41.5%)**
+are smaller but richer. Protect US volume, fix Australia's margin, and deliberately grow
+the high-margin markets.
 
 ### 5 · Discounting lands hardest on the lowest-margin products
 
 ![Discount analysis](reports/figures/08_discount_analysis.png)
 
-Booked revenue sits on average **9.6% below list**. The deepest discounts fall on the
+Booked revenue sits **10.4% below list** overall (revenue-weighted; the simple average
+across lines is 9.6%). The deepest discounts fall on the
 **lowest-margin Bikes** — a clear case for floor-margins on big-ticket items.
 
 ### 6 · A defensible seasonal shape (with caveats)
