@@ -1,5 +1,7 @@
 # 🚲 Global Bike Retailer — Profitability & Customer Analytics
 
+🌐 **English** | [Türkçe](README.tr.md)
+
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://bike-store-sales-2iknvtygxykutdufslmnsr.streamlit.app/)
 
 **▶️ Live dashboard:** https://bike-store-sales-2iknvtygxykutdufslmnsr.streamlit.app/
